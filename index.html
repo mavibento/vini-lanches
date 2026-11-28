@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vini Lanches | Hambúrgueres Artesanais & Delivery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="header-container">
+            <div class="logo">🍔 Vini <span>Lanches</span></div>
+            <nav>
+                <a href="#cardapio">Cardápio</a>
+                <a href="#sobre">Sobre</a>
+                
+                <button class="btn-carrinho-topo" id="btnAbrirCarrinho">
+                    🛒 Pedido (<span id="contadorCarrinho">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Banner Principal -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge-aberto">🟢 Aberto agora • Entrega rápida</span>
+            <h1>O verdadeiro sabor artesanal direto na sua casa</h1>
+            <p>Ingredientes frescos, blend bovino 160g grelhado na hora e combos feitos para matar sua fome.</p>
+            <a href="#cardapio" class="btn-primary">Ver Cardápio Completo</a>
+        </div>
+    </section>
+
+    <!-- Seção do Cardápio -->
+    <main class="container" id="cardapio">
+        <h2 class="section-title">Nosso Cardápio</h2>
+        
+        <!-- Botões de Filtro -->
+        <div class="filtros">
+            <button class="filtro-btn active" data-categoria="todos">Todos</button>
+            <button class="filtro-btn" data-categoria="lanches">Lanches</button>
+            <button class="filtro-btn" data-categoria="combos">Combos</button>
+            <button class="filtro-btn" data-categoria="porcoes">Porções</button>
+            <button class="filtro-btn" data-categoria="bebidas">Bebidas</button>
+        </div>
+
+        <!-- Grade Dinâmica de Produtos -->
+        <div class="produtos-grid" id="listaProdutos">
+            <p class="carregando">Carregando cardápio...</p>
+        </div>
+    </main>
+
+    <!-- Informações Rápidas -->
+    <section class="info-section" id="sobre">
+        <div class="container info-grid">
+            <div class="info-card">
+                <h3>🔥 Feito na Hora</h3>
+                <p>Hambúrgueres artesanais preparados no momento em que o seu pedido chega na cozinha.</p>
+            </div>
+            <div class="info-card">
+                <h3>🛵 Delivery Ágil</h3>
+                <p>Taxa fixa de R$ 6,00 para toda a cidade com embalagem térmica reforçada.</p>
+            </div>
+            <div class="info-card">
+                <h3>💳 Pagamento Fácil</h3>
+                <p>Aceitamos Pix, Cartão de Crédito/Débito na entrega ou Dinheiro.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gaveta Lateral do Carrinho / Checkout -->
+    <div class="overlay" id="overlayCarrinho"></div>
+    <aside class="carrinho-drawer" id="carrinhoDrawer">
+        <div class="carrinho-header">
+            <h3>Seu Pedido 🛒</h3>
+            <button class="btn-fechar" id="btnFecharCarrinho">✕</button>
+        </div>
+
+        <div class="carrinho-itens" id="itensCarrinho">
+            <p class="carrinho-vazio">Seu carrinho está vazio. Escolha um lanche delicioso!</p>
+        </div>
+
+        <div class="carrinho-resumo">
+            <div class="linha-valor">
+                <span>Subtotal:</span>
+                <span id="valorSubtotal">R$ 0,00</span>
+            </div>
+            <div class="linha-valor">
+                <span>Taxa de entrega:</span>
+                <span id="valorEntrega">R$ 6,00</span>
+            </div>
+            <div class="linha-valor total">
+                <span>Total:</span>
+                <span id="valorTotal">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- Formulário de Finalização -->
+                <!-- Formulário de Finalização com Endereço Dividido -->
+        <form class="checkout-form" id="formPedido">
+            <h4>Dados para Entrega</h4>
+            <input type="text" id="clienteNome" placeholder="Seu nome" required>
+            <input type="tel" id="clienteWhatsapp" placeholder="Seu WhatsApp (ex: 53991323945)" required>
+            
+            <div style="display: flex; gap: 0.5rem;">
+                <input type="text" id="clienteRua" placeholder="Rua / Avenida" style="flex: 3;" required>
+                <input type="text" id="clienteNumero" placeholder="Nº" style="flex: 1;" required>
+            </div>
+            
+            <input type="text" id="clienteBairro" placeholder="Bairro" required>
+            
+            <select id="formaPagamento" required>
+                <option value="Pix">Pagamento via Pix</option>
+                <option value="Cartão na Entrega">Cartão (Crédito/Débito) na entrega</option>
+                <option value="Dinheiro">Dinheiro</option>
+            </select>
+            <button type="submit" class="btn-finalizar">Confirmar Pedido + WhatsApp</button>
+        </form>
+
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Vini Lanches - Todos os direitos reservados | Desenvolvido por Marcus Freitas</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
